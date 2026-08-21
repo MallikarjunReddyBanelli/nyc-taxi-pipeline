@@ -1,0 +1,22 @@
+SELECT
+    vendor_id,
+    pickup_datetime,
+    dropoff_datetime,
+    pickup_datetime::DATE           AS pickup_date,
+    pickup_location_id,
+    dropoff_location_id,
+    payment_type_id,
+    rate_code_id,
+    passenger_count,
+    trip_distance,
+    trip_duration_minutes,
+    fare_amount,
+    extra_charges,
+    mta_tax,
+    tip_amount,
+    tolls_amount,
+    improvement_surcharge,
+    congestion_surcharge,
+    airport_fee,
+    total_amount
+FROM {{ ref('stg_yellow_taxi_trips') }}

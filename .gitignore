@@ -1,0 +1,33 @@
+# Airflow
+airflow/logs/
+airflow/airflow.db
+airflow/airflow.cfg
+airflow/standalone_admin_password.txt
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# Data
+data/
+*.parquet
+*.csv
+!seeds/**/*.csv
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Secrets
+.env
+profiles.yml
+
+# Great Expectations
+great_expectations/uncommitted/
+
+# OS
+.DS_Store
+Thumbs.db
