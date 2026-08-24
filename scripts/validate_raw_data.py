@@ -1,15 +1,25 @@
+import os
+
 import great_expectations as gx
 import great_expectations.expectations as gxe
+
+# Load variables from a local .env file if python-dotenv is installed
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
 # Connect to your data
 context = gx.get_context()
 
-# Create a Snowflake datasource
-connection_string = (
-    "snowflake://mallikarjunreddy12jan:K2BsD3mXQ5bTg3u"
-    "@kcc39523.us-east-1/NYC_TAXI/RAW"
-    "?warehouse=TAXI_WH&role=ACCOUNTADMIN"
-)
+# Snowflake connection string comes from the environment, never hardcoded
+connection_string = os.environ.get("SNOWFLAKE_CONNECTION_STRING")
+if not connection_string:
+    raise SystemExit(
+        "SNOWFLAKE_CONNECTION_STRING is not set. "
+        "Add it to a local .env file (see .env.example for the format)."
+    )
 
 datasource = context.data_sources.add_or_update_sql(
     name="snowflake_raw",
@@ -22,7 +32,6 @@ data_asset = datasource.add_table_asset(
     table_name="YELLOW_TAXI_TRIPS",
     schema_name="RAW",
 )
-
 batch_definition = data_asset.add_batch_definition_whole_table(
     name="full_table"
 )
@@ -50,7 +59,6 @@ validation_definition = context.validation_definitions.add_or_update(
         suite=suite,
     )
 )
-
 result = validation_definition.run()
 
 # Print results
